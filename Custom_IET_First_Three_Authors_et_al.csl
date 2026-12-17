@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0.2" class="in-text" default-locale="en-GB">
+  <info>
+    <title>Custom IET Numbered (First Three Authors et al.)</title>
+    <id>http://www.zotero.org/styles/custom-iet-numbered-first-three-et-al</id>
+    <link href="http://www.zotero.org/styles/custom-iet-numbered-first-three-et-al" rel="self"/>
+    <category citation-format="numeric"/>
+    <summary>Numeric references in square brackets; list the first three authors followed by et al. when there are more than three.</summary>
+    <updated>2026-12-17T00:00:00+00:00</updated>
+  </info>
+
+  <locale xml:lang="en-GB">
+    <terms>
+      <term name="et-al">et al.</term>
+      <term name="editor" form="short">Ed.</term>
+      <term name="editor" form="verb">edited by</term>
+      <term name="page" form="short">p.</term>
+      <term name="page" form="short" plural="true">pp.</term>
+    </terms>
+  </locale>
+
+  <macro name="author">
+    <names variable="author" delimiter=", " et-al-min="4" et-al-use-first="3">
+      <name name-as-sort-order="all" sort-separator=", " initialize-with="." delimiter=", " and="text" delimiter-precedes-last="always"/>
+      <et-al/>
+    </names>
+  </macro>
+
+  <macro name="editor">
+    <names variable="editor" delimiter=", " et-al-min="4" et-al-use-first="3">
+      <name name-as-sort-order="all" sort-separator=", " initialize-with="." delimiter=", " and="text" delimiter-precedes-last="always"/>
+      <et-al/>
+    </names>
+  </macro>
+
+  <macro name="issued-year">
+    <date variable="issued">
+      <date-part name="year"/>
+    </date>
+  </macro>
+
+  <macro name="pages">
+    <choose>
+      <if variable="page">
+        <group delimiter=" ">
+          <label variable="page" form="short"/>
+          <text variable="page"/>
+        </group>
+      </if>
+    </choose>
+  </macro>
+
+  <macro name="journal-details">
+    <group delimiter=", ">
+      <text variable="container-title" form="short"/>
+      <text macro="issued-year"/>
+      <text variable="volume"/>
+      <group prefix="(" suffix=")" delimiter=", ">
+        <text variable="issue"/>
+      </group>
+      <text macro="pages"/>
+    </group>
+  </macro>
+
+  <macro name="publisher">
+    <group prefix="(" suffix=")" delimiter=", ">
+      <text variable="publisher-place"/>
+      <text variable="publisher"/>
+      <text macro="issued-year"/>
+      <text variable="edition"/>
+    </group>
+  </macro>
+
+  <macro name="conference-details">
+    <group delimiter=", ">
+      <text variable="container-title" prefix="Proc. "/>
+      <group delimiter=", ">
+        <text variable="event-place"/>
+        <date variable="event-date">
+          <date-part name="month" form="long"/>
+          <date-part name="year" prefix=" "/>
+        </date>
+      </group>
+      <text macro="pages"/>
+    </group>
+  </macro>
+
+  <citation collapse="citation-number">
+    <sort>
+      <key variable="citation-number"/>
+    </sort>
+    <layout prefix="[" suffix="]" delimiter=", ">
+      <text variable="citation-number"/>
+    </layout>
+  </citation>
+
+  <bibliography second-field-align="flush" entry-spacing="0" line-spacing="1">
+    <sort>
+      <key variable="citation-number"/>
+    </sort>
+    <layout>
+      <text variable="citation-number" prefix="[" suffix="] "/>
+      <choose>
+        <if type="article-journal">
+          <group delimiter=" ">
+            <text macro="author" suffix=":"/>
+            <text variable="title" quotes="true" suffix=","/>
+            <text macro="journal-details"/>
+          </group>
+        </if>
+        <else-if type="paper-conference">
+          <group delimiter=" ">
+            <text macro="author" suffix=":"/>
+            <text variable="title" quotes="true" suffix="."/>
+            <text macro="conference-details"/>
+          </group>
+        </else-if>
+        <else-if type="chapter">
+          <group delimiter=" ">
+            <text macro="author" suffix=":"/>
+            <text variable="title" quotes="true" suffix=","/>
+            <group delimiter=" ">
+              <text term="in" text-case="lowercase"/>
+              <text macro="editor"/>
+              <text term="editor" form="short" prefix=" (" suffix="):"/>
+              <text variable="container-title" quotes="true"/>
+              <text macro="publisher"/>
+            </group>
+            <text macro="pages"/>
+          </group>
+        </else-if>
+        <else-if type="book">
+          <group delimiter=" ">
+            <text macro="author" suffix=":"/>
+            <text variable="title" quotes="true"/>
+            <text macro="publisher"/>
+          </group>
+        </else-if>
+        <else-if type="report">
+          <group delimiter=" ">
+            <text macro="author" suffix=":"/>
+            <text variable="title" quotes="true"/>
+            <text macro="publisher"/>
+            <text macro="pages"/>
+          </group>
+        </else-if>
+        <else-if type="patent">
+          <group delimiter=" ">
+            <text macro="author" suffix=":"/>
+            <text variable="title" quotes="true" suffix="."/>
+            <group delimiter=" ">
+              <text variable="authority"/>
+              <text variable="number"/>
+              <date variable="issued">
+                <date-part name="month" form="long"/>
+                <date-part name="year" prefix=" "/>
+              </date>
+            </group>
+          </group>
+        </else-if>
+        <else-if type="thesis">
+          <group delimiter=" ">
+            <text macro="author" suffix=":"/>
+            <text variable="title" quotes="true" suffix="."/>
+            <text variable="genre"/>
+            <text variable="publisher"/>
+            <text macro="issued-year"/>
+          </group>
+        </else-if>
+        <else-if type="webpage post-weblog">
+          <group delimiter=" ">
+            <text macro="author" suffix=":"/>
+            <text variable="title" quotes="true" suffix=","/>
+            <text variable="URL" prefix="[" suffix="],"/>
+            <group>
+              <text value="accessed "/>
+              <date variable="accessed">
+                <date-part name="day" suffix=" "/>
+                <date-part name="month" form="long" suffix=" "/>
+                <date-part name="year"/>
+              </date>
+            </group>
+          </group>
+        </else-if>
+        <else>
+          <group delimiter=" ">
+            <text macro="author" suffix=":"/>
+            <text variable="title" quotes="true"/>
+            <text variable="container-title" suffix=","/>
+            <text macro="issued-year"/>
+            <text macro="pages"/>
+          </group>
+        </else>
+      </choose>
+    </layout>
+  </bibliography>
+</style>
